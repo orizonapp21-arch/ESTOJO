@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04050b">
+  <meta name="description" content="Personalização do display, apps e câmera remota para o estojo A9 Pro (protótipo).">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <title>A9 Smart Control</title>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="neonGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22f0ff"/><stop offset="1" stop-color="#ff3df0"/></linearGradient>
+      <linearGradient id="neonGrad2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a6bff"/><stop offset="1" stop-color="#22f0ff"/></linearGradient>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+      <symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h10M20 6h0M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16.5" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol>
+      <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 4v6h6M20 20v-6h-6M20 10a8 8 0 0 0-14-3M4 14a8 8 0 0 0 14 3"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="grid-floor"></i></div>
+
+  <header class="appbar">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="36" height="36">
+      <div><strong>A9 Smart Control</strong><small>Estojo A9 Pro</small></div>
+    </div>
+    <button id="modeBadge" class="badge off" aria-label="Estado da conexão"><i></i><span>Desconectado</span></button>
+  </header>
+
+  <main id="app">
+    <!-- ============ INÍCIO ============ -->
+    <section class="view" data-view="home" hidden>
+      <div class="card hero">
+        <div class="stage">
+          <i class="halo"></i><i class="halo h2"></i>
+          <div class="case" id="homeCase"><div class="case-screen" data-case-screen></div></div>
+        </div>
+        <div class="hero-info">
+          <div class="row"><span class="eyebrow">Meu dispositivo</span><span class="tag sim-tag" id="heroTag" hidden>Simulado</span></div>
+          <h1 id="deviceName">A9 Pro</h1>
+          <div class="status-row"><span class="dot" id="connDot"></span><span id="connText">Desconectado</span></div>
+          <p class="muted small" id="deviceSub">Conecte o estojo para ver o estado dele aqui.</p>
+          <button class="btn primary block" id="connectBtn"><svg class="icon"><use href="#i-bluetooth"/></svg><span>Conectar dispositivo</span></button>
+          <a class="link" href="#/bluetooth" id="manageLink" hidden>Gerenciar conexão</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row between"><strong class="h">Bateria</strong><span class="tag" id="batteryTag">Sem dados</span></div>
+        <div class="rings" id="rings"></div>
+        <p class="muted small" id="batteryNote"></p>
+      </div>
+
+      <div class="tiles">
+        <a class="tile" href="#/display"><span class="ti"><svg class="icon"><use href="#i-image"/></svg></span><strong>Display</strong><small>Fotos e temas</small></a>
+        <a class="tile" href="#/camera"><span class="ti"><svg class="icon"><use href="#i-camera"/></svg></span><strong>Câmera</strong><small>Remota</small></a>
+        <a class="tile" href="#/apps"><span class="ti"><svg class="icon"><use href="#i-grid"/></svg></span><strong>Apps</strong><small>Do estojo</small></a>
+      </div>
+
+      <div class="card notice" id="installCard" hidden>
+        <div><strong>Instalar o app</strong><p class="muted small">Abra em tela cheia, direto da tela inicial.</p></div>
+        <button class="btn secondary" data-install>Instalar</button>
+      </div>
+
+      <div class="card notice warn"><p class="small"><strong>Protótipo.</strong> O envio de temas, a instalação de apps e o controle da câmera pelo estojo só existem como simulação. O protocolo real do A9 Pro ainda não foi identificado.</p></div>
+    </section>
+
+    <!-- ============ DISPLAY ============ -->
+    <section class="view" data-view="display" hidden>
+      <div class="section-head"><p class="eyebrow">Módulo 1</p><h2>Personalizar display</h2></div>
+
+      <div class="card">
+        <div class="chips" id="presetChips" role="group" aria-label="Proporção do display"></div>
+        <p class="muted small">Proporção estimada: o tamanho real do display do A9 Pro ainda não foi confirmado.</p>
+        <div class="editor"><canvas id="editorCanvas" aria-label="Editor de imagem"></canvas></div>
+        <div class="zoom-row">
+          <small>Zoom</small>
+          <input type="range" id="zoomRange" min="1" max="5" step="0.01" value="1" aria-label="Zoom">
+          <button class="btn ghost small" id="resetEdit">Centralizar</button>
+        </div>
+        <p class="muted small">Arraste para posicionar. Use dois dedos para ampliar.</p>
+        <label class="btn primary block" for="photoInput"><svg class="icon"><use href="#i-upload"/></svg><span>Escolher foto da galeria</span></label>
+        <input id="photoInput" type="file" accept="image/*" hidden>
+        <div class="grid2">
+          <button class="btn secondary" id="saveThemeBtn">Salvar tema</button>
+          <button class="btn primary" id="applyThemeBtn"><svg class="icon"><use href="#i-check"/></svg><span>Aplicar tema</span></button>
+        </div>
+        <p class="notice-line" id="themeMsg">Aplicar muda só a prévia no app. Nada é enviado ao estojo.</p>
+      </div>
+
+      <h3>Galeria de temas</h3>
+      <div class="theme-grid" id="galleryGrid"></div>
+
+      <h3>Meus temas</h3>
+      <div class="theme-grid" id="savedGrid"></div>
+      <p class="muted small empty" id="savedEmpty">Nenhum tema salvo ainda.</p>
+
+      <div class="row between"><h3>Histórico</h3><button class="btn ghost small" id="clearHistory">Limpar</button></div>
+      <ul class="history" id="historyList"></ul>
+      <p class="muted small empty" id="historyEmpty">Os temas aplicados aparecem aqui.</p>
+    </section>
+
+    <!-- ============ CÂMERA ============ -->
+    <section class="view" data-view="camera" hidden>
+      <div class="section-head"><p class="eyebrow">Módulo 2</p><h2>Câmera remota</h2></div>
+
+      <div class="camera-frame">
+        <video id="camVideo" playsinline muted autoplay></video>
+        <i class="vf tl"></i><i class="vf tr"></i><i class="vf bl"></i><i class="vf br"></i>
+        <div class="hud" id="camHud" hidden><span id="hudFacing">TRASEIRA</span><span id="hudTimer">SEM TIMER</span></div>
+        <div class="cam-empty" id="camEmpty"><svg class="icon big-icon"><use href="#i-camera"/></svg><p>A câmera está desligada</p></div>
+        <div class="countdown" id="countdown" hidden></div>
+        <div class="flash" id="flash"></div>
+      </div>
+      <p class="notice-line" id="camMsg">A câmera só liga depois da sua autorização.</p>
+
+      <div class="chips center" id="timerChips" role="group" aria-label="Temporizador"></div>
+
+      <div class="cam-controls">
+        <button class="btn secondary" id="camToggle">Ligar câmera</button>
+        <button class="shutter" id="shutterBtn" aria-label="Tirar foto"><span></span></button>
+        <button class="btn secondary icon-btn" id="camFlip" aria-label="Trocar câmera"><svg class="icon"><use href="#i-flip"/></svg></button>
+      </div>
+      <label class="link center-link" for="sysCam">Não abriu? Usar o app de câmera do celular</label>
+      <input id="sysCam" type="file" accept="image/*" capture="environment" hidden>
+
+      <div class="card sim" id="caseCard">
+        <div class="row between"><strong class="h">Prévia no estojo</strong><span class="tag sim-tag">Simulação</span></div>
+        <div class="case-cam">
+          <div class="case small-case"><div class="case-screen cam-screen"><video id="caseVideo" playsinline muted autoplay></video><span class="cs-off" id="caseOff">Câmera desligada</span></div></div>
+          <div class="sim-col">
+            <button class="sim-btn" id="simShoot"><svg class="icon"><use href="#i-camera"/></svg>Disparar</button>
+            <button class="sim-btn" id="simTimer"><svg class="icon"><use href="#i-timer"/></svg><span id="simTimerLabel">Sem timer</span></button>
+            <button class="sim-btn" id="simFlip"><svg class="icon"><use href="#i-flip"/></svg>Trocar</button>
+          </div>
+        </div>
+        <p class="muted small" id="caseHint">Estes botões imitam o estojo. O estojo real ainda não controla o app.</p>
+        <a class="btn secondary block" href="#/apps" id="caseInstallBtn" hidden><svg class="icon"><use href="#i-grid"/></svg><span>Instalar o app Câmera remota no estojo</span></a>
+      </div>
+
+      <div class="card">
+        <div class="row between"><strong class="h">Fotos desta sessão</strong><small class="muted" id="autoSaveNote"></small></div>
+        <div class="photos" id="photoStrip"></div>
+        <p class="muted small empty" id="photosEmpty">Nenhuma foto ainda.</p>
+      </div>
+    </section>
+
+    <!-- ============ APPS ============ -->
+    <section class="view" data-view="apps" hidden>
+      <div class="section-head"><p class="eyebrow">Módulo 5</p><h2>Apps do estojo</h2></div>
+      <div class="card" id="appsStatus"></div>
+      <div class="apps" id="appsGrid"></div>
+      <div class="card notice warn"><p class="small"><strong>Simulação.</strong> Instalar apps no firmware do estojo depende de um protocolo que ainda não conhecemos. Aqui a instalação só funciona no modo demonstração e não grava nada em nenhum aparelho.</p></div>
+    </section>
+
+    <!-- ============ BLUETOOTH ============ -->
+    <section class="view" data-view="bluetooth" hidden>
+      <div class="section-head"><p class="eyebrow">Módulo 3</p><h2>Conexão Bluetooth</h2></div>
+
+      <div class="card">
+        <div class="mode-banner" id="btBanner"></div>
+        <button class="btn primary block" id="scanBtn"><svg class="icon"><use href="#i-bluetooth"/></svg><span>Conectar dispositivo</span></button>
+        <button class="btn secondary block" id="disconnectBtn" hidden>Desconectar</button>
+        <ul class="kv" id="btInfo"></ul>
+      </div>
+
+      <div class="card">
+        <strong class="h">Como funciona</strong>
+        <ul class="plain">
+          <li>No Bluetooth real, o Chrome abre a lista de dispositivos próximos. O app só vê o que você escolher.</li>
+          <li>Só aparecem dispositivos Bluetooth LE. Muitos estojos de fone usam Bluetooth clássico e podem não aparecer.</li>
+          <li>Depois de conectar, o app lê só bateria e informações padrão, se o aparelho oferecer.</li>
+          <li>Nenhum comando, imagem ou tema é enviado ao estojo.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <strong class="h">Registro da camada Bluetooth</strong>
+        <ul class="log" id="btLog"></ul>
+        <p class="muted small empty" id="btLogEmpty">Sem eventos.</p>
+      </div>
+    </section>
+
+    <!-- ============ CONFIGURAÇÕES ============ -->
+    <section class="view" data-view="settings" hidden>
+      <div class="section-head"><p class="eyebrow">Módulo 4</p><h2>Configurações</h2></div>
+
+      <div class="card">
+        <strong class="h">Dispositivo</strong>
+        <ul class="kv" id="settingsDevice"></ul>
+      </div>
+
+      <div class="card">
+        <strong class="h">Preferências</strong>
+        <label class="switch"><span>Proporção do display</span><select id="prefPreset"></select></label>
+        <label class="switch"><span>Reduzir animações</span><input type="checkbox" id="prefMotion"></label>
+        <label class="switch"><span>Vibração no temporizador</span><input type="checkbox" id="prefHaptics"></label>
+        <label class="switch"><span>Baixar foto automaticamente</span><input type="checkbox" id="prefAutoSave"></label>
+      </div>
+
+      <div class="card">
+        <strong class="h">Dados salvos</strong>
+        <ul class="kv" id="settingsData"></ul>
+        <div class="grid2">
+          <button class="btn secondary" id="clearThemes">Apagar temas</button>
+          <button class="btn secondary" id="resetPrefs">Restaurar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong class="h">Aplicativo</strong>
+        <ul class="kv" id="settingsApp"></ul>
+        <button class="btn secondary block" data-install hidden>Instalar app</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Seções">
+    <a href="#/home" data-nav="home"><svg class="icon"><use href="#i-home"/></svg><span>Início</span></a>
+    <a href="#/display" data-nav="display"><svg class="icon"><use href="#i-image"/></svg><span>Display</span></a>
+    <a href="#/camera" data-nav="camera"><svg class="icon"><use href="#i-camera"/></svg><span>Câmera</span></a>
+    <a href="#/apps" data-nav="apps"><svg class="icon"><use href="#i-grid"/></svg><span>Apps</span></a>
+    <a href="#/settings" data-nav="settings"><svg class="icon"><use href="#i-settings"/></svg><span>Ajustes</span></a>
+  </nav>
+
+  <!-- Folha de conexão -->
+  <div class="sheet-backdrop" id="sheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="grab"></div>
+      <h2 id="sheetTitle">Conectar dispositivo</h2>
+      <div class="radar" id="radar"><i></i><i></i><i></i><svg class="icon"><use href="#i-bluetooth"/></svg></div>
+      <p class="muted center-text" id="sheetText">Escolha como conectar.</p>
+      <button class="btn primary block" id="sheetReal"><svg class="icon"><use href="#i-bluetooth"/></svg><span>Procurar via Bluetooth</span></button>
+      <button class="btn neon block" id="sheetDemo"><svg class="icon"><use href="#i-sparkle"/></svg><span>Modo demonstração</span></button>
+      <p class="muted small center-text">A demonstração mostra como o app fica conectado. Tudo nela é simulado e vem marcado como tal.</p>
+      <button class="btn ghost block" id="sheetClose">Cancelar</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
